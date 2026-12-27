@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خوانی کوردەواری | مینۆ و داواکاری</title>
+<style>
+:root{--primary:#a83f1d;--primary-dark:#7c2b11;--gold:#c98a2c;--dark:#241b17;--soft:#fff7f0;--line:#e9d7c8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#fffcfa;color:var(--dark)}
+header{background:linear-gradient(135deg,#f6dec7,#fff6ed);padding:28px 16px;text-align:center;border-bottom:2px solid var(--line)}
+header h1{margin:0;color:var(--primary-dark);font-size:32px;letter-spacing:1px}
+header p{margin:8px 0 0;color:#6b4c3d;font-size:15px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:11px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+button{border:0;border-radius:10px;padding:9px 15px;background:var(--primary);color:#fff;font-weight:bold;cursor:pointer;font-family:inherit}
+button:hover{background:var(--primary-dark)}
+button.secondary{background:#fff7f0;color:var(--primary-dark);border:1px solid #dfbda4}
+button.small-btn{padding:6px 11px;font-size:13px;border-radius:8px}
+main{max-width:1060px;margin:auto;padding:18px}
+.poster-banner{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.poster-preview{width:100%;max-width:520px;margin:0 auto;border-radius:14px;overflow:hidden;border:2px solid var(--line);box-shadow:0 6px 22px #4a231018}
+.poster-preview img{width:100%;display:block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 14px}
+input,select{width:100%;padding:11px 14px;border:1px solid #dcc4b2;border-radius:10px;font:inherit;background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:#fff;color:#694636;padding:8px 15px;border-radius:999px;cursor:pointer;font-weight:bold;font-size:13px}
+.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.section-title{margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line);color:var(--primary-dark);font-size:20px;display:flex;align-items:center;gap:8px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:13px;align-items:flex-start;box-shadow:0 2px 10px #4a23100d}
+.emoji{width:54px;height:54px;border-radius:12px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.details{flex:1}
+.top-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.top-row h3{margin:0;color:var(--primary-dark);font-size:16px}
+.price{color:#9a3110;font-weight:bold;font-size:14px;white-space:nowrap}
+.desc{margin:6px 0 10px;font-size:13px;color:#544036;line-height:1.6}
+.qty-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qty-badge{background:var(--soft);border:1px solid #e6c6ad;color:var(--primary-dark);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:bold}
+section.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+h2,h3{color:var(--primary-dark)}
+.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0;align-items:center;flex-wrap:wrap}
+.small{font-size:12px;color:#7e6457}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin:8px 0 5px;color:#5e4336}
+.pay-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}
+.pay-card{border:2px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:#fff}
+.pay-card.active{border-color:var(--primary);background:var(--soft)}
+.pay-card b{display:block;color:var(--primary-dark);margin-bottom:4px}
+.pay-card span{font-size:12px;color:#5c453a;line-height:1.5;display:block}
+.fib-box{background:#fff7f0;border:1px solid #e3bfa3;border-radius:12px;padding:14px;margin:14px 0;font-size:13px;line-height:1.7}
+.fib-num{display:inline-block;background:#fff;border:1px dashed var(--primary);padding:4px 10px;border-radius:8px;font-weight:bold;color:var(--primary-dark);margin:4px 0}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#241b17;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:bold;z-index:10;box-shadow:0 6px 20px #0003}
+footer{text-align:center;padding:24px;background:#f8ece0;color:#6f5243;margin-top:34px;border-top:1px solid var(--line);font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>خوانی کوردەواری</h1>
+  <p>مینۆی ڕەسەنی خواردن و شیرینییە کوردییەکان</p>
+</header>
+
+<nav>
+  <button onclick="go('menu')">مینۆ</button>
+  <button class="secondary" onclick="go('poster')">پۆستەری مینۆ</button>
+  <button class="secondary" onclick="go('cart')">سەبەتەی کاشێر <span id="cartCount">0</span></button>
+</nav>
+
+<main>
+  <div id="menuView">
+    <div class="poster-banner">
+      <div>
+        <h3 style="margin:0 0 4px">پۆستەری مینۆی کوردەواری</h3>
+        <div class="small">دەتوانیت بە وێنەی پۆستەرەکە سەیری خواردنەکان بکەیت یان ڕاستەوخۆ هەڵیانبژێریت بۆ سەبەتەی کاشێر.</div>
+      </div>
+      <button class="secondary" onclick="go('poster')">کردنەوەی پۆستەر</button>
+    </div>
+
+    <div class="tools">
+      <input id="search" placeholder="گەڕان لە ناو مینۆدا (دۆڵمە، کەباب، تەشریب، کفتە، دۆ)..." oninput="renderMenu()">
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="menuContainer"></div>
+  </div>
+
+  <section id="posterView" class="panel hidden">
+    <h2>پۆستەری مینۆی خوانی کوردەواری</h2>
+    <div class="poster-preview">
+      <!-- فایلی وێنەی پۆستەرەکە لە تەنیشت index.html دابنێ بە ناوی menu-poster.jpg -->
+      <img src="menu-poster.jpg" alt="پۆستەری مینۆی خوانی کوردەواری">
+    </div>
+    <div style="margin-top:14px;text-align:center">
+      <button onclick="go('menu')">گەڕانەوە بۆ هەڵبژاردنی خواردن</button>
+    </div>
+  </section>
+
+  <section id="cartView" class="panel hidden">
+    <h2>سەبەتەی داواکاری (کاشێر)</h2>
+    <div id="cartItems"></div>
+    <h3 id="total">کۆی گشتی: 0 دینار</h3>
+
+    <h3>زانیاری مێز و داواکار</h3>
+    <div class="formgrid">
+      <div>
+        <label for="tableNum">ژمارەی مێز</label>
+        <select id="tableNum" onchange="toggleDeliveryFields()">
+          <option value="">ژمارەی مێز هەڵبژێرە...</option>
+          <option value="مێزی ١">مێزی ١</option>
+          <option value="مێزی ٢">مێزی ٢</option>
+          <option value="مێزی ٣">مێزی ٣</option>
+          <option value="مێزی ٤">مێزی ٤</option>
+          <option value="مێزی ٥">مێزی ٥</option>
+          <option value="مێزی ٦">مێزی ٦</option>
+          <option value="مێزی ٧">مێزی ٧</option>
+          <option value="مێزی ٨">مێزی ٨</option>
+          <option value="مێزی ٩">مێزی ٩</option>
+          <option value="مێزی ١٠">مێزی ١٠</option>
+          <option value="مێزی ١١">مێزی ١١</option>
+          <option value="مێزی ١٢">مێزی ١٢</option>
+          <option value="گەیاندن / دەرەوە">گەیاندن / دەرەوە</option>
+        </select>
+      </div>
+      <div>
+        <label for="buyer">ناوی داواکار (ئارەزوومەندانە)</label>
+        <input id="buyer" placeholder="بۆ نموونە: ئاراس">
+      </div>
+      <div>
+        <label for="note">تێبینی بۆ چێشتخانە (ئارەزوومەندانە)</label>
+        <input id="note" placeholder="بۆ نموونە: بێ بیبەر یان نانی زیاتر">
+      </div>
+    </div>
+
+    <div id="deliveryFields" class="formgrid hidden" style="margin-top:6px">
+      <div>
+        <label for="phone">ژمارەی مۆبایل</label>
+        <input id="phone" placeholder="07xxxxxxxxx">
+      </div>
+      <div>
+        <label for="address">ناونیشانی گەیاندن</label>
+        <input id="address" placeholder="شار، گەڕەک، ناونیشان">
+      </div>
+    </div>
+
+    <h3>شێوازی پارەدان</h3>
+    <div class="pay-options">
+      <div class="pay-card active" id="optCash" onclick="selectPay('cash')">
+        <b>💵 کاش لە کاشێر / گەیاندن</b>
+        <span>پارەدان بە کاش لە کاتی وەرگرتن یان گەیشتن.</span>
+      </div>
+      <div class="pay-card" id="optFib" onclick="selectPay('fib')">
+        <b>💳 گواستنەوەی FIB</b>
+        <span>گواستنەوە لە ڕێگەی First Iraqi Bank.</span>
+      </div>
+    </div>
+
+    <div id="fibBox" class="fib-box hidden">
+      <b>ژمارەی هەژماری FIB:</b> <span class="fib-num">07705404807</span><br>
+      <span>دوای ناردنی بڕی کۆی گشتی، داواکارییەکە بۆ کاشێر بنێرە.</span>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button onclick="sendToCashier()">ناردنی داواکاری بۆ کاشێر (واتساپ)</button>
+      <button class="secondary" onclick="clearCart()">بەتاڵکردنەوەی سەبەتە</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<footer>خوانی کوردەواری • بەخێربێن بۆ چێشتخانەکەمان</footer>
+
+<script>
+const WHATSAPP_NUMBER = "9647705404807";
+const FIB_NUMBER = "07705404807";
+
+const MENU = [
+  {cat:"خواردنی سەرەکی",icon:"🍲",items:[
+    {id:"dolma",name:"دۆڵمەی کوردی",emoji:"🥬",price:12000,desc:"گەڵامێو، سڵق، باینجان و بیبەر بە برنج و گۆشتی نەرم و تامی لیمۆ."},
+    {id:"kufta",name:"کفتەی سلێمانی",emoji:"🍲",price:10000,desc:"کفتەی خۆماڵی بە شۆربای تامدار و نۆک و کەرەوز."},
+    {id:"yaprax",name:"یاپراخی تایبەت",emoji:"🌿",price:11000,desc:"یاپراخی گەڵامێو بە گۆشتی مەڕ و برنجی کوردی."},
+    {id:"biryani",name:"بریانی کوردەواری",emoji:"🍛",price:9500,desc:"برنجی بۆنخۆش بە بادام، مێوژ، پەتاتە و گۆشتی وردکراو."}
+  ]},
+  {cat:"شۆربا و تەشریب",icon:"🥣",items:[
+    {id:"tashrib",name:"تەشریبی گۆشت",emoji:"🍖",price:9000,desc:"شۆربای گۆشتی مەڕ لەگەڵ نانی تیری و پیاز و لیمۆ."},
+    {id:"quli",name:"قوڵی و نۆک",emoji:"🥣",price:7000,desc:"خواردنی گەرم و بەتام بە گۆشت و نۆک."},
+    {id:"lentil",name:"شۆربای نیسک",emoji:"🍵",price:4000,desc:"شۆربای نیسکی تازە لەگەڵ لیمۆ و نانی گەرم."}
+  ]},
+  {cat:"برژاو",icon:"🥩",items:[
+    {id:"kebab",name:"کەبابی خەڵووز",emoji:"🥩",price:14000,desc:"دوو شیش کەبابی تازە لەگەڵ تەماتە، سماق، سەوزە و نانی گەرم."},
+    {id:"tikka",name:"تکەی گۆشت",emoji:"🍢",price:15000,desc:"پارچە گۆشتی مەڕی برژاو لەسەر خەڵووز."},
+    {id:"chicken",name:"مریشکی برژاو",emoji:"🍗",price:11000,desc:"نیو مریشکی برژاوی بەهاراتکراو لەگەڵ برنج یان نان."}
+  ]},
+  {cat:"شیرینی و خواردنەوە",icon:"🫖",items:[
+    {id:"kahi",name:"کاهی و گەیمەر",emoji:"🥞",price:6000,desc:"کاهی ناسک لەگەڵ گەیمەری خۆماڵی و هەنگوین."},
+    {id:"doogh",name:"دۆی خۆماڵی",emoji:"🥛",price:2000,desc:"دۆی سارد و تازە بە نەعنای وشک."},
+    {id:"tea",name:"چای کوردی",emoji:"🫖",price:1000,desc:"چای دەمکراوی خەست و بۆنخۆش."}
+  ]}
+];
+
+const ALL_ITEMS = MENU.flatMap(sec => sec.items);
+let activeCat = "ALL", selectedPayment = "cash", cart = [];
+const $ = id => document.getElementById(id);
+const money = n => `${Number(n || 0).toLocaleString("en-US")} دینار`;
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2000);
+}
+
+function go(view){
+  $("menuView").classList.toggle("hidden", view !== "menu");
+  $("posterView").classList.toggle("hidden", view !== "poster");
+  $("cartView").classList.toggle("hidden", view !== "cart");
+  if (view === "cart") renderCart();
+  window.scrollTo(0, 0);
+}
+
+function renderTabs(){
+  let html = `<button class="tab ${activeCat === "ALL" ? "active" : ""}" onclick="setCat('ALL')">هەموو بەشەکان</button>`;
+  MENU.forEach((s, idx) => {
+    html += `<button class="tab ${activeCat === idx ? "active" : ""}" onclick="setCat(${idx})">${s.icon} ${s.cat}</button>`;
+  });
+  $("tabs").innerHTML = html;
+}
+
+function setCat(c){ activeCat = c; renderTabs(); renderMenu(); }
+
+function getQty(id){
+  const found = cart.find(x => x.id === id);
+  return found ? found.qty : 0;
+}
+
+function changeQty(id, delta){
+  const idx = cart.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  } else if (delta > 0) {
+    cart.push({ id, qty: delta });
+  }
+  updateCount();
+  renderMenu();
+  if (!$("cartView").classList.contains("hidden")) renderCart();
+  if (delta > 0) showToast("خرایە سەبەتەی کاشێر");
+}
+
+function clearCart(){
+  cart = [];
+  updateCount();
+  renderMenu();
+  renderCart();
+}
+
+function updateCount(){
+  $("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+}
+
+function renderMenu(){
+  const q = ($("search").value || "").trim().toLowerCase();
+  const sections = MENU.map((s, idx) => ({ ...s, idx })).filter(s => activeCat === "ALL" || s.idx === activeCat);
+  let out = "";
+  sections.forEach(sec => {
+    const filtered = sec.items.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+    if (!filtered.length) return;
+    out += `<h2 class="section-title">${sec.icon} ${sec.cat}</h2><div class="menu-grid">`;
+    out += filtered.map(i => {
+      const qty = getQty(i.id);
+      return `
+        <div class="item">
+          <div class="emoji">${i.emoji}</div>
+          <div class="details">
+            <div class="top-row">
+              <h3>${esc(i.name)}</h3>
+              <span class="price">${money(i.price)}</span>
+            </div>
+            <p class="desc">${esc(i.desc)}</p>
+            <div class="qty-row">
+              ${qty > 0
+                ? `<button class="secondary small-btn" onclick="changeQty('${i.id}',-1)">−</button>
+                   <span class="qty-badge">${qty}</span>
+                   <button class="small-btn" onclick="changeQty('${i.id}',1)">+</button>`
+                : `<button class="small-btn" onclick="changeQty('${i.id}',1)">+ هەڵبژاردن بۆ سەبەتە</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    out += `</div>`;
+  });
+  $("menuContainer").innerHTML = out || `<p>هیچ خواردنێک نەدۆزرایەوە.</p>`;
+}
+
+function getTotal(){
+  return cart.reduce((s, x) => {
+    const item = ALL_ITEMS.find(i => i.id === x.id);
+    return s + (item ? item.price * x.qty : 0);
+  }, 0);
+}
+
+function renderCart(){
+  if (!cart.length) {
+    $("cartItems").innerHTML = `<p>سەبەتەی کاشێر بەتاڵە. لە مینۆ خواردن هەڵبژێرە.</p>`;
+    $("total").textContent = "کۆی گشتی: 0 دینار";
+    return;
+  }
+  $("cartItems").innerHTML = cart.map(x => {
+    const item = ALL_ITEMS.find(i => i.id === x.id);
+    if (!item) return "";
+    return `
+      <div class="cartrow">
+        <div>
+          <b>${item.emoji} ${esc(item.name)}</b>
+          <div class="small">${money(item.price)} × ${x.qty} = ${money(item.price * x.qty)}</div>
+        </div>
+        <div class="qty-row">
+          <button class="secondary small-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span class="qty-badge">${x.qty}</span>
+          <button class="small-btn" onclick="changeQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+  $("total").textContent = "کۆی گشتی: " + money(getTotal());
+}
+
+function toggleDeliveryFields(){
+  const isDelivery = $("tableNum").value === "گەیاندن / دەرەوە";
+  $("deliveryFields").classList.toggle("hidden", !isDelivery);
+}
+
+function selectPay(m){
+  selectedPayment = m;
+  const isFib = m === "fib";
+  $("optCash").classList.toggle("active", !isFib);
+  $("optFib").classList.toggle("active", isFib);
+  $("fibBox").classList.toggle("hidden", !isFib);
+}
+
+function sendToCashier(){
+  if (!cart.length) {
+    showToast("سەرەتا خواردنێک لە مینۆ هەڵبژێرە");
+    return;
+  }
+  const tableNum = $("tableNum").value.trim();
+  if (!tableNum) {
+    showToast("تکایە ژمارەی مێز هەڵبژێرە");
+    return;
+  }
+  const buyer = ($("buyer").value || "").trim();
+  const note = ($("note").value || "").trim();
+  const phone = ($("phone").value || "").trim();
+  const address = ($("address").value || "").trim();
+
+  if (tableNum === "گەیاندن / دەرەوە" && (!phone || !address)) {
+    showToast("بۆ گەیاندن ژمارەی مۆبایل و ناونیشان بنووسە");
+    return;
+  }
+
+  const lines = cart.map(x => {
+    const item = ALL_ITEMS.find(i => i.id === x.id);
+    return item ? `• ${item.name} × ${x.qty} = ${money(item.price * x.qty)}` : "";
+  }).filter(Boolean).join("\n");
+
+  const isFib = selectedPayment === "fib";
+  let msg = `داواکاری کاشێر - خوانی کوردەواری\n`;
+  msg += `ژمارەی مێز: ${tableNum}\n`;
+  if (buyer) msg += `ناوی داواکار: ${buyer}\n`;
+  if (tableNum === "گەیاندن / دەرەوە") {
+    msg += `مۆبایل: ${phone}\nناونیشان: ${address}\n`;
+  }
+  if (note) msg += `تێبینی: ${note}\n`;
+  msg += `خواردنەکان:\n${lines}\n`;
+  msg += `کۆی گشتی: ${money(getTotal())}\n`;
+  msg += `پارەدان: ${isFib ? `FIB (${FIB_NUMBER})` : "کاش"}`;
+
+  window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+
+renderTabs();
+renderMenu();
+updateCount();
+</script>
+</body>
+</html>
